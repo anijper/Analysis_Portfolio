@@ -16,7 +16,7 @@
     <nav>
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
-      <a href="#dashboard">Dashboard</a>
+      <a href="dashboard.html">Dashboard</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -91,34 +91,7 @@
     <!-- Placeholder until the first project and dashboard are added -->
     <section id="projects">
       <h2>Projects</h2>
-      <p>Project write-ups and live financial dashboards are coming soon.</p>
-    </section>
-
-    <!-- Dashboard: dashboard.js reads data/dashboard.json and draws the chart.
-         The daily GitHub Actions job will overwrite that file with real data. -->
-    <section id="dashboard">
-      <h2>Dashboard</h2>
-      <p class="dash-title"><strong id="dash-name">Loading…</strong> <span id="dash-sample" class="badge" hidden>Sample data</span></p>
-
-      <div class="stats">
-        <div class="stat"><span class="stat-label">Last close</span><span class="stat-value" id="stat-last">–</span></div>
-        <div class="stat"><span class="stat-label">1-day change</span><span class="stat-value" id="stat-day">–</span></div>
-        <div class="stat"><span class="stat-label">30-day change</span><span class="stat-value" id="stat-month">–</span></div>
-      </div>
-
-      <div class="chart-box">
-        <canvas id="price-chart" aria-label="Line chart of daily closing values" role="img"></canvas>
-      </div>
-
-      <p class="dash-note" id="dash-note"></p>
-
-      <details>
-        <summary>Show the last 10 days as a table</summary>
-        <table class="data-table">
-          <thead><tr><th>Date</th><th>Close</th></tr></thead>
-          <tbody id="dash-table"></tbody>
-        </table>
-      </details>
+      <p>Project write-ups are coming soon. In the meantime, see the <a href="dashboard.html">dashboard</a>.</p>
     </section>
 
     <blockquote>
@@ -138,10 +111,6 @@
     </section>
 
   </main>
-
-  <!-- Chart.js draws the chart; dashboard.js is our own code -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.js"></script>
-  <script src="dashboard.js"></script>
 
   <footer>
     <p>© 2026 Anibal Perez</p>

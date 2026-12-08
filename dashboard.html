@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Keeps the site unlisted: search engines are asked not to index it. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dashboard | Anibal Perez</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Same menu as the home page. Links point back to sections of index.html. -->
+  <header class="site-header">
+    <a class="site-name" href="./">Anibal Perez</a>
+    <nav>
+      <a href="index.html#about">About</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="dashboard.html" aria-current="page">Dashboard</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Dashboard: dashboard.js reads data/dashboard.json and draws the chart.
+         The daily GitHub Actions job will overwrite that file with real data. -->
+    <section id="dashboard">
+      <h2>Dashboard</h2>
+      <p class="dash-title"><strong id="dash-name">Loading…</strong> <span id="dash-sample" class="badge" hidden>Sample data</span></p>
+
+      <div class="stats">
+        <div class="stat"><span class="stat-label">Last close</span><span class="stat-value" id="stat-last">–</span></div>
+        <div class="stat"><span class="stat-label">1-day change</span><span class="stat-value" id="stat-day">–</span></div>
+        <div class="stat"><span class="stat-label">30-day change</span><span class="stat-value" id="stat-month">–</span></div>
+      </div>
+
+      <div class="chart-box">
+        <canvas id="price-chart" aria-label="Line chart of daily closing values" role="img"></canvas>
+      </div>
+
+      <p class="dash-note" id="dash-note"></p>
+
+      <details>
+        <summary>Show the last 10 days as a table</summary>
+        <table class="data-table">
+          <thead><tr><th>Date</th><th>Close</th></tr></thead>
+          <tbody id="dash-table"></tbody>
+        </table>
+      </details>
+    </section>
+
+  </main>
+
+  <!-- Chart.js draws the chart; dashboard.js is our own code -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.js"></script>
+  <script src="dashboard.js"></script>
+
+  <footer>
+    <p>© 2026 Anibal Perez</p>
+  </footer>
+
+</body>
+</html>
