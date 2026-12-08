@@ -1,0 +1,153 @@
+/* ---------- Base: fonts, colors and spacing for the whole page ---------- */
+:root {
+  --bg: #1f203a;       /* dark navy, same theme color as the old site */
+  --text: #f2f2f2;
+  --muted: #b8b9cc;
+  --accent: #6fa8ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: var(--accent);
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+h2 {
+  border-bottom: 1px solid var(--muted);
+  padding-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 1.1rem;
+}
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.site-name {
+  font-weight: bold;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-header nav a {
+  margin-left: 16px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  color: var(--text);
+}
+
+/* ---------- Intro: photo next to name and bio ---------- */
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 24px 0;
+}
+
+.headshot {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.intro h1 {
+  margin: 0;
+}
+
+.tagline {
+  color: var(--muted);
+}
+
+/* ---------- Lists and work experience ---------- */
+.plain-list {
+  list-style: none;
+  padding: 0;
+}
+
+.job {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #fff;
+}
+
+/* ---------- Skills: a row of logos that wraps on small screens ---------- */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.skills img {
+  width: 96px;
+  height: 64px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+/* ---------- Quote, contact and footer ---------- */
+blockquote {
+  margin: 40px 0;
+  font-style: italic;
+  color: var(--muted);
+  text-align: center;
+}
+
+.contact-links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 24px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 24px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Phones: stack the intro photo above the text ---------- */
+@media (max-width: 600px) {
+  .intro {
+    flex-direction: column;
+    text-align: center;
+  }
+}
