@@ -122,6 +122,69 @@ h2 {
   padding: 6px;
 }
 
+/* ---------- Dashboard: stat tiles, chart and table ---------- */
+.dash-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.stat {
+  flex: 1;
+  min-width: 140px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.chart-box {
+  position: relative;
+  height: 320px;   /* Chart.js fills this box */
+}
+
+.dash-note {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.data-table {
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+.data-table th,
+.data-table td {
+  text-align: right;
+  padding: 4px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
 /* ---------- Quote, contact and footer ---------- */
 blockquote {
   margin: 40px 0;
