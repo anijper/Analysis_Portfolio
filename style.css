@@ -58,7 +58,8 @@ h2 {
   text-decoration: none;
 }
 
-.site-header nav a:hover {
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] {
   color: var(--text);
 }
 
@@ -213,4 +214,56 @@ footer {
     flex-direction: column;
     text-align: center;
   }
+}
+
+/* ---------- Terminal look: used only on dashboard.html (<body class="terminal">) ---------- */
+.terminal {
+  --bg: #0d1117;        /* near-black, like a trading screen */
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --accent: #3fb950;    /* green line and headings */
+  --up: #3fb950;        /* gains */
+  --down: #f85149;      /* losses */
+  --panel: #161b22;     /* background of boxes */
+  --border: #30363d;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.terminal h2 {
+  color: var(--accent);
+  border-bottom: 1px dashed var(--border);
+}
+
+.terminal .stat,
+.terminal .chart-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.terminal .chart-box {
+  padding: 12px;
+  height: 340px;
+}
+
+.terminal .stat-value {
+  font-variant-numeric: tabular-nums;   /* digits line up */
+}
+
+.terminal .up {
+  color: var(--up);
+}
+
+.terminal .down {
+  color: var(--down);
+}
+
+.terminal .badge {
+  border-color: #d29922;
+  color: #d29922;
+}
+
+.terminal .data-table th,
+.terminal .data-table td {
+  border-bottom: 1px solid var(--border);
 }

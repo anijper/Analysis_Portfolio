@@ -14,6 +14,13 @@ function formatPercent(change) {
   return sign + (change * 100).toFixed(2) + "%";
 }
 
+// Writes a change into a stat box and tags it "up" or "down" so CSS can color it.
+function showChange(elementId, change) {
+  var box = document.getElementById(elementId);
+  box.textContent = formatPercent(change);
+  box.classList.add(change >= 0 ? "up" : "down");
+}
+
 // Step 2: use the data to fill in the title, stat tiles, chart and table.
 function drawDashboard(data) {
   var prices = data.prices;
@@ -29,13 +36,11 @@ function drawDashboard(data) {
 
   // Stat tiles: last close, change vs. yesterday, change vs. 30 trading days ago
   document.getElementById("stat-last").textContent = last.toFixed(2);
-  document.getElementById("stat-day").textContent =
-    formatPercent(last / closes[closes.length - 2] - 1);
-  document.getElementById("stat-month").textContent =
-    formatPercent(last / closes[Math.max(0, closes.length - 31)] - 1);
+  showChange("stat-day", last / closes[closes.length - 2] - 1);
+  showChange("stat-month", last / closes[Math.max(0, closes.length - 31)] - 1);
 
   // Line chart (Chart.js). One series, so no legend is needed.
-  var styles = getComputedStyle(document.documentElement);
+  var styles = getComputedStyle(document.body);   // body, so page themes apply
   var accent = styles.getPropertyValue("--accent").trim();
   var muted = styles.getPropertyValue("--muted").trim();
 
@@ -48,6 +53,9 @@ function drawDashboard(data) {
         data: closes,
         borderColor: accent,
         borderWidth: 2,
+        fill: true,                            // shade the area under the line
+        backgroundColor: accent + "1f",        // accent color at ~12% opacity
+        tension: 0.25,                         // slightly smooth the line
         pointRadius: 0,          // no dots on every day: keeps the line clean
         pointHoverRadius: 5      // a dot appears only where you hover
       }]
@@ -58,7 +66,7 @@ function drawDashboard(data) {
       plugins: { legend: { display: false } },
       scales: {
         x: { ticks: { color: muted, maxTicksLimit: 5, maxRotation: 0 }, grid: { display: false } },
-        y: { ticks: { color: muted }, grid: { color: "rgba(255,255,255,0.08)" } }
+        y: { ticks: { color: muted }, grid: { color: "rgba(240,246,252,0.06)" } }
       }
     }
   });
