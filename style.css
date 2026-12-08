@@ -218,7 +218,6 @@ footer {
 
 /* ---------- Terminal look: used only on dashboard.html (<body class="terminal">) ---------- */
 .terminal {
-  --bg: #0d1117;        /* near-black, like a trading screen */
   --text: #e6edf3;
   --muted: #8b949e;
   --accent: #3fb950;    /* green line and headings */
